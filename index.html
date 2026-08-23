@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Water Quality Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        💧 <span> Sistem Monitoring Kualitas Air Minum</span>
+    </div>
+
+    <nav>
+
+        <a href="#" class="menu active"
+           onclick="bukaHalaman('dashboard', this)">
+            📊 <span>Dashboard</span>
+        </a>
+
+        <a href="#" class="menu"
+           onclick="bukaHalaman('grafik', this)">
+            📈 <span>Grafik</span>
+        </a>
+
+        <a href="#" class="menu"
+           onclick="bukaHalaman('data', this)">
+            📋 <span>Data Monitoring</span>
+        </a>
+
+        <a href="#" class="menu"
+           onclick="bukaHalaman('sistem', this)">
+            🔌 <span>Sistem</span>
+        </a>
+
+        <a href="#" class="menu"
+           onclick="bukaHalaman('pengaturan', this)">
+            ⚙️ <span>Pengaturan</span>
+        </a>
+
+    </nav>
+
+    <div class="server-status">
+        🟢 Server Online
+    </div>
+
+</aside>
+
+
+<!-- KONTEN UTAMA -->
+<main class="main">
+
+    <!-- HEADER -->
+    <header>
+
+        <div>
+            <h1 id="judul">Dashboard</h1>
+            <p>Monitoring kualitas air minum secara online</p>
+        </div>
+
+        <div class="online">
+            ● ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section id="dashboard" class="halaman aktif">
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">💧</div>
+
+                <p>TDS</p>
+
+                <h2 id="tds">125</h2>
+
+                <span>ppm</span>
+
+                <div class="normal">
+                    ✓ NORMAL
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="icon purple">🧪</div>
+
+                <p>KEASAMAN pH</p>
+
+                <h2 id="ph">7.2</h2>
+
+                <span>pH</span>
+
+                <div class="normal">
+                    ✓ NORMAL
+                </div>
+            </div>
+
+
+            <div class="card status-card">
+
+                <div class="icon green">
+                    ✓
+                </div>
+
+                <p>STATUS AIR</p>
+
+                <h2>AMAN</h2>
+
+                <span>Kualitas air normal</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h2>💧 Status Kualitas Air</h2>
+
+            <p>
+                Berdasarkan nilai TDS dan pH yang diterima,
+                kondisi air saat ini berada dalam kondisi normal.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= GRAFIK ================= -->
+
+    <section id="grafik" class="halaman">
+
+        <div class="section-box">
+
+            <h2>📈 Grafik Monitoring</h2>
+
+            <p>
+                Grafik perubahan nilai sensor TDS dan pH.
+            </p>
+
+            <div class="chart">
+
+                <div class="line"></div>
+                <div class="line line2"></div>
+                <div class="line line3"></div>
+
+                <svg viewBox="0 0 800 250">
+
+                    <!-- TDS -->
+                    <polyline
+                        points="
+                        0,190
+                        100,170
+                        200,180
+                        300,140
+                        400,150
+                        500,110
+                        600,130
+                        700,90
+                        800,100"
+                        fill="none"
+                        stroke="#0ea5e9"
+                        stroke-width="5"
+                    />
+
+                    <!-- PH -->
+                    <polyline
+                        points="
+                        0,210
+                        100,200
+                        200,205
+                        300,185
+                        400,190
+                        500,170
+                        600,180
+                        700,155
+                        800,160"
+                        fill="none"
+                        stroke="#8b5cf6"
+                        stroke-width="5"
+                    />
+
+                </svg>
+
+            </div>
+
+            <div class="legend">
+                🔵 TDS
+                &nbsp;&nbsp;&nbsp;
+                🟣 pH
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DATA ================= -->
+
+    <section id="data" class="halaman">
+
+        <div class="section-box">
+
+            <h2>📋 Data Monitoring</h2>
+
+            <p>
+                Data pembacaan sensor.
+            </p>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>TDS</th>
+                        <th>pH</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>21:00:00</td>
+                        <td>125 ppm</td>
+                        <td>7.2</td>
+                        <td class="aman">NORMAL</td>
+                    </tr>
+
+                    <tr>
+                        <td>21:05:00</td>
+                        <td>128 ppm</td>
+                        <td>7.1</td>
+                        <td class="aman">NORMAL</td>
+                    </tr>
+
+                    <tr>
+                        <td>21:10:00</td>
+                        <td>130 ppm</td>
+                        <td>7.3</td>
+                        <td class="aman">NORMAL</td>
+                    </tr>
+
+                    <tr>
+                        <td>21:15:00</td>
+                        <td>135 ppm</td>
+                        <td>7.2</td>
+                        <td class="aman">NORMAL</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SISTEM ================= -->
+
+    <section id="sistem" class="halaman">
+
+        <div class="system-grid">
+
+            <div class="system-card">
+
+                <div class="system-icon">
+                    🖥️
+                </div>
+
+                <h3>ESP32 MASTER</h3>
+
+                <p class="connected">
+                    ● TERHUBUNG
+                </p>
+
+            </div>
+
+
+            <div class="system-card">
+
+                <div class="system-icon">
+                    📡
+                </div>
+
+                <h3>ESP32 SLAVE</h3>
+
+                <p class="connected">
+                    ● TERHUBUNG
+                </p>
+
+            </div>
+
+
+            <div class="system-card">
+
+                <div class="system-icon">
+                    🔗
+                </div>
+
+                <h3>KOMUNIKASI</h3>
+
+                <p class="connected">
+                    ● SPI AKTIF
+                </p>
+
+            </div>
+
+
+            <div class="system-card">
+
+                <div class="system-icon">
+                    🌐
+                </div>
+
+                <h3>WEB SERVER</h3>
+
+                <p class="connected">
+                    ● ONLINE
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PENGATURAN ================= -->
+
+    <section id="pengaturan" class="halaman">
+
+        <div class="section-box">
+
+            <h2>⚙️ Pengaturan Sistem</h2>
+
+            <label>
+                Batas TDS
+                <input type="number" value="500">
+                <small>ppm</small>
+            </label>
+
+            <label>
+                pH Minimum
+                <input type="number" value="6.5" step="0.1">
+            </label>
+
+            <label>
+                pH Maksimum
+                <input type="number" value="8.5" step="0.1">
+            </label>
+
+            <button onclick="simpanPengaturan()">
+                💾 Simpan Pengaturan
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        Water Quality Monitoring System © 2026
+    </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT MENU -->
+<script>
+
+function bukaHalaman(id, tombol) {
+
+    // Sembunyikan semua halaman
+    let halaman =
+        document.querySelectorAll(".halaman");
+
+    halaman.forEach(function(item) {
+        item.classList.remove("aktif");
+    });
+
+
+    // Tampilkan halaman yang dipilih
+    document
+        .getElementById(id)
+        .classList.add("aktif");
+
+
+    // Hapus menu aktif
+    let menu =
+        document.querySelectorAll(".menu");
+
+    menu.forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+
+    // Aktifkan menu yang ditekan
+    tombol.classList.add("active");
+
+
+    // Ganti judul
+    let judul = {
+
+        dashboard: "Dashboard",
+        grafik: "Grafik Monitoring",
+        data: "Data Monitoring",
+        sistem: "Status Sistem",
+        pengaturan: "Pengaturan"
+
+    };
+
+    document.getElementById("judul").innerText =
+        judul[id];
+
+}
+
+
+/* Tombol pengaturan */
+
+function simpanPengaturan() {
+
+    alert("Pengaturan berhasil disimpan!");
+
+}
+
+</script>
+
+</body>
+</html>
